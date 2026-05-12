@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gptme.org/schemas/plugin.toml.json",
+  "title": "gptme plugin metadata",
+  "description": "Schema for plugin.toml files in the gptme plugin registry",
+  "type": "object",
+  "required": ["id", "name", "version", "description", "author", "license", "gptme_version"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Machine-readable identifier (kebab-case, unique across registry)",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable display name"
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of the plugin",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+"
+    },
+    "description": {
+      "type": "string",
+      "description": "One-sentence description of what the plugin does"
+    },
+    "long_description": {
+      "type": "string",
+      "description": "Optional longer description (markdown supported)"
+    },
+    "author": {
+      "type": "string",
+      "description": "Plugin author name or GitHub handle"
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier"
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL to plugin source repository"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional plugin homepage URL"
+    },
+    "gptme_version": {
+      "type": "string",
+      "description": "Minimum gptme version required",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+"
+    },
+    "categories": {
+      "type": "array",
+      "description": "Plugin categories for filtering",
+      "items": {
+        "type": "string",
+        "enum": [
+          "tool",
+          "integration",
+          "output",
+          "llm",
+          "dev",
+          "utility",
+          "other"
+        ]
+      }
+    },
+    "tags": {
+      "type": "array",
+      "description": "Free-form tags for search",
+      "items": { "type": "string" }
+    },
+    "hooks": {
+      "type": "array",
+      "description": "gptme hooks implemented by this plugin",
+      "items": {
+        "type": "string",
+        "enum": [
+          "TOOL_EXECUTE",
+          "TOOL_CONFIRM",
+          "MESSAGE_SEND",
+          "CONVERSATION_LOAD",
+          "CONVERSATION_SAVE",
+          "CACHE_READ",
+          "CACHE_WRITE",
+          "OTHER"
+        ]
+      }
+    },
+    "tools": {
+      "type": "array",
+      "description": "New tools provided by this plugin",
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "parameters": {
+            "type": "object",
+            "description": "JSON schema for tool parameters"
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "Runtime dependencies (pip packages)",
+      "items": { "type": "string" }
+    },
+    "entry_points": {
+      "type": "object",
+      "description": "Python entry points exposed by the plugin",
+      "properties": {
+        "gptme.plugins": {
+          "type": "string",
+          "description": "Dotted path to plugin module"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

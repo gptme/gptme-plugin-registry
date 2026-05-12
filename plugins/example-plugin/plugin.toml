@@ -1,0 +1,17 @@
+id = "example-plugin"
+name = "Example Plugin"
+version = "0.1.0"
+description = "Reference plugin demonstrating the registry metadata format."
+author = "gptme"
+license = "MIT"
+repository = "https://github.com/gptme/gptme-plugin-example"
+gptme_version = "0.27.0"
+categories = ["utility"]
+tags = ["example", "reference"]
+hooks = ["TOOL_EXECUTE"]
+
+dependencies = []
+
+[[tools]]
+name = "example_echo"
+description = "Echoes back the provided message."
